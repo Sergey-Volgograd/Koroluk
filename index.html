@@ -394,6 +394,30 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 12px)}
 .fact__year::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(240,192,72,.12)}
 .fact h3{margin-top:16px;font-size:17px;line-height:1.35;letter-spacing:-.02em;font-weight:650;color:var(--ink)}
 .fact p{margin-top:8px;font-size:13.5px;line-height:1.65;color:#6D7E61}
+.about__docs{margin-top:42px}
+.about__docs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.about__docs-head h3{font-size:1.1rem;line-height:1.25;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.about__docs-head p{margin-top:6px;font-size:13px;line-height:1.6;color:#6D7E61;max-width:640px}
+.docs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc-card{
+  display:flex;align-items:flex-start;gap:14px;min-width:0;padding:18px 18px 17px;
+  background:#FFFFFF;border:1px solid #DFE7D4;border-radius:14px;
+  color:inherit;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+}
+.doc-card:hover{transform:translateY(-2px);border-color:#C9D8B3;box-shadow:0 12px 28px rgba(20,32,12,.06)}
+.doc-card:focus-visible{outline:2px solid rgba(200,144,31,.45);outline-offset:3px}
+.doc-card__icon{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:rgba(240,192,72,.10);color:var(--amber-deep);border:1px solid rgba(240,192,72,.22);
+}
+.doc-card__icon .icon{width:20px;height:20px}
+.doc-card__body{min-width:0;flex:1}
+.doc-card__type{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6E7F62}
+.doc-card__name{display:block;margin-top:5px;font-size:14px;line-height:1.4;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.doc-card__meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#6D7E61}
+.doc-card__meta .icon{width:14px;height:14px;color:var(--amber-deep);transition:transform .25s var(--ease)}
+.doc-card:hover .doc-card__meta .icon{transform:translateX(3px)}
+.doc-card__meta span{white-space:nowrap}
 
 /* ---------- Technology ---------- */
 .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -848,6 +872,7 @@ a.contact-item__value:hover{color:var(--amber)}
   .about__head{grid-template-columns:1fr;gap:24px}
   .about__text{padding-top:0;max-width:760px}
   .about__facts{margin-top:0}
+  .docs-grid{grid-template-columns:1fr}
   .tech-grid{grid-template-columns:1fr;gap:14px}
   .tech-card{display:grid;grid-template-columns:auto 1fr;column-gap:20px;padding:26px}
   .tech-card__top{display:contents}
@@ -1017,6 +1042,7 @@ a.contact-item__value:hover{color:var(--amber)}
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5.5 17V11M10.5 17V6M15.5 17v-8M20.5 17V3.5"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2 6.8L21 11l-7 2.2L12 20l-2-6.8L3 11l7-2.2L12 2Z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.5 2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7.2L19 8.3V20.5H7z"/><path d="M14 3.5v5h5"/><path d="M9.5 13h5M9.5 16.5h5"/></symbol>
 </svg>
 <header class="site-header" id="site-header">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -1317,6 +1343,41 @@ a.contact-item__value:hover{color:var(--amber)}
           <h3>Линейка 50–250 кВт</h3>
           <p>Энергоэффективные устройства для промышленных объектов, ЖКХ и бизнеса.</p>
         </article>
+      </div>
+
+      <div class="about__docs reveal" style="--d:220ms" aria-labelledby="about-docs-title">
+        <div class="about__docs-head">
+          <div>
+            <h3 id="about-docs-title">Документы и сертификаты</h3>
+            <p>Официальные документы на оборудование FAZZZA — можно открыть и скачать в формате PDF.</p>
+          </div>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-card" href="docs/deklaratsiya-sootvetstviya-fazzza-2026.pdf" target="_blank" rel="noopener" aria-label="Открыть декларацию соответствия FAZZZA 2026, PDF">
+            <span class="doc-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-doc"></use></svg></span>
+            <span class="doc-card__body">
+              <span class="doc-card__type">PDF-документ</span>
+              <span class="doc-card__name">Декларация соответствия FAZZZA, 2026</span>
+              <span class="doc-card__meta"><span>Открыть документ</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+          <a class="doc-card" href="docs/sertifikat-sootvetstviya-fazzza-2021.pdf" target="_blank" rel="noopener" aria-label="Открыть сертификат соответствия FAZZZA 2021, PDF">
+            <span class="doc-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-doc"></use></svg></span>
+            <span class="doc-card__body">
+              <span class="doc-card__type">PDF-документ</span>
+              <span class="doc-card__name">Сертификат соответствия, 2021</span>
+              <span class="doc-card__meta"><span>Открыть документ</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+          <a class="doc-card" href="docs/svidetelstvo-fazzza.pdf" target="_blank" rel="noopener" aria-label="Открыть скан свидетельства FAZZZA, PDF">
+            <span class="doc-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-doc"></use></svg></span>
+            <span class="doc-card__body">
+              <span class="doc-card__type">PDF-документ</span>
+              <span class="doc-card__name">Свидетельство (скан)</span>
+              <span class="doc-card__meta"><span>Открыть документ</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
